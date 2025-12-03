@@ -5,18 +5,16 @@ function compose(...fns) {
   if (fns.length === 1) {
     return fns[0];
   }
-  return fns.reduce(
-    (acc, fn) =>
-      (...args) =>
-        acc(fn(...args))
-  );
+  return function (arg) {
+    return fns.reduceRight((acc, fn) => acc.then(fn), Promise.resolve(arg));
+  };
 }
 
 // 使用示例
 const fn = compose(
-  (x) => x + 1,
-  (x) => x * 2,
-  (x) => x - 3
+  (x) => Promise.resolve(x + 1),
+  (x) => Promise.resolve(x * 2),
+  (x) => new Promise((resolve) => setTimeout(() => resolve(x - 3), 0))
 );
 
-console.log(fn(5)); // 输出结果
+fn(5).then(console.log); // 输出结果

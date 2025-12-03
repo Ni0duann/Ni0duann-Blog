@@ -46,3 +46,22 @@ function myAdd(num) {
 }
 
 myAdd(1)(2)(3).sum(); // 6
+
+function curry2(fn) {
+  const curried = (...args) => {
+    if (args.length === fn.length) {
+      return fn.apply(this, args);
+    } else {
+      return function (...args2) {
+        return curried.apply(this, args.concat(args2));
+      };
+    }
+  };
+  return curried;
+}
+
+const myAdd2 = curry2(add);
+
+console.log(myAdd2(1)(2)(3), 2); // 6
+console.log(myAdd2(1, 2)(3), 2); // 6
+console.log(myAdd2(1)(2, 3), 2); // 6

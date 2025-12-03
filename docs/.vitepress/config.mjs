@@ -9,7 +9,18 @@ export default defineConfig({
   lastUpdated: true,
   description:
     "Ni0duann's tech blog: An undergraduate's journey through frontend development, sharing insights, tips, and experiences in web technologies.",
-  head: [['link', { rel: 'icon', href: '/logo.png' }]],
+  head: [
+    ['link', { rel: 'icon', href: '/logo.png' }],
+    ['script', {}, `
+      var _hmt = _hmt || [];
+      (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?07fc40943df7f45d97ca7ccc741b594d";
+        var s = document.getElementsByTagName("script")[0]; 
+        s.parentNode.insertBefore(hm, s);
+      })();
+    `]
+  ],
   themeConfig: {
     logo: '/logo.png',
     // 顶部导航栏
